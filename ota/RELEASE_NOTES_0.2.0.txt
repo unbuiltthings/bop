@@ -1,0 +1,4 @@
+- Try compatible Sherpa-ONNX Whisper speech models from Hugging Face.
+- Use Qwen 2 GGUF for confirmed voice-command suggestions.
+- Use Gemma 3 GGUF for optional transcript cleanup and vocabulary suggestions.
+- Browse an expanded curated speech model catalog, including Whisper Tiny and Small.

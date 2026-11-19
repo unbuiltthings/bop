@@ -1,0 +1,1 @@
+Model downloads now allow mobile data by default, and download failures show their error with a retry action.

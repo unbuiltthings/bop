@@ -1,0 +1,3 @@
+# Package-only context detection for formatting profiles
+
+Formatting profiles will be determined strictly from the destination app's package name without inspecting pre-existing text inside the target input field or reading on-screen application content. While desktop tools frequently scrape surrounding document text to prompt language models, doing so on Android requires broad accessibility extraction that creates significant privacy risks. By default, Bop limits contextual adaptation to application identity, preserving complete privacy while tailoring formatting for common chat, formal, and developer tools.

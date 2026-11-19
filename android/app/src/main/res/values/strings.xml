@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Bop</string>
+    <string name="accessibility_service_desc">When enabled, Bop reads the focused text field to insert dictation. If you turn on Smart Replies, it also reads text visible in the current app while the Bop keyboard is open to suggest replies. Text stays on your device and is never uploaded.</string>
+</resources>

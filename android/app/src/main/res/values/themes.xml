@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep the native launch frame aligned with the warm paper app surface. -->
+    <style name="Theme.Bop" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bop_background</item>
+        <item name="android:colorBackground">@color/bop_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">#FFD94F3B</item>
+    </style>
+</resources>

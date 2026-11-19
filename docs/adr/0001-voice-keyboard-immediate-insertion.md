@@ -1,0 +1,3 @@
+# Voice keyboard inserts transcripts immediately
+
+The Bop voice keyboard inserts a transcript into the current text insertion point as soon as transcription completes, replacing only a selected range; it does not add a separate review step. A vocabulary hint may be offered after insertion and only changes a matched word or phrase when the person chooses it. This keeps dictation in the keyboard's direct-entry flow, while Undo remains available for five seconds and restores replaced text unless a subsequent edit, cursor move, or field change invalidates it. Insertion adds a separator space only when needed. The floating mic remains a separate flow because it uses a different insertion path.

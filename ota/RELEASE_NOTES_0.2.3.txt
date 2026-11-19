@@ -1,0 +1,2 @@
+- Show specific speech model activation/load errors to diagnose model initialization failures.
+- Sync active speech model preference when the IME observes an already loaded engine model.

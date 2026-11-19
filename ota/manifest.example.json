@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "latest": {
+    "versionCode": 2,
+    "versionName": "0.2.0",
+    "apkUrl": "https://updates.example.com/bop-0.2.0.apk",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sizeBytes": 48123456,
+    "minSdk": 26,
+    "publishedAt": "2026-11-02",
+    "mandatory": false,
+    "changelog": [
+      "Faster voice keyboard startup",
+      "Fixed overlay crash on Android 14"
+    ]
+  },
+  "releases": []
+}

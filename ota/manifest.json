@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "latest": {
+    "versionCode": 5,
+    "versionName": "0.2.3",
+    "apkUrl": "https://ota.adhilroshan.in/bop-0.2.3.apk",
+    "sha256": "40760da496010c0c1b735e3d356f7fa2fa30146e5e5e1843fd24f2f533141cdc",
+    "sizeBytes": 181816790,
+    "minSdk": 26,
+    "publishedAt": "2026-11-09",
+    "mandatory": false,
+    "changelog": [
+      "Show specific speech model activation/load errors to diagnose model initialization failures.",
+      "Sync active speech model preference when the IME observes an already loaded engine model."
+    ]
+  },
+  "releases": [
+    {
+      "versionCode": 4,
+      "versionName": "0.2.2",
+      "apkUrl": "https://ota.adhilroshan.in/bop-0.2.2.apk",
+      "sha256": "8781ec3323a2adcc98f96a0c07af53d11d471e4db649d8ae3bc2dc1ea102b58f",
+      "sizeBytes": 181800406,
+      "minSdk": 26,
+      "publishedAt": "2026-11-08",
+      "mandatory": false,
+      "changelog": [
+        "Fix speech model selection reverting to the first installed model after switching or replacing the active model."
+      ]
+    },
+    {
+      "versionCode": 3,
+      "versionName": "0.2.1",
+      "apkUrl": "https://ota.adhilroshan.in/bop-0.2.1.apk",
+      "sha256": "85e5f85da0bac605ba0b9869604fd73d8aee6b9c4552f975bef50563e687d4e4",
+      "sizeBytes": 174935510,
+      "minSdk": 26,
+      "publishedAt": "2026-11-04",
+      "mandatory": false,
+      "changelog": [
+        "Model downloads now allow mobile data by default, and download failures show their error with a retry action."
+      ]
+    },
+    {
+      "versionCode": 2,
+      "versionName": "0.2.0",
+      "apkUrl": "https://ota.adhilroshan.in/bop-0.2.0.apk",
+      "sha256": "260c41f3c5792067b55b3db61846f963737367a8a25c8a1ba3084c8913853c1c",
+      "sizeBytes": 174935510,
+      "minSdk": 26,
+      "publishedAt": "2026-11-04",
+      "mandatory": false,
+      "changelog": [
+        "Try compatible Sherpa-ONNX Whisper speech models from Hugging Face.",
+        "Use Qwen 2 GGUF for confirmed voice-command suggestions.",
+        "Use Gemma 3 GGUF for optional transcript cleanup and vocabulary suggestions.",
+        "Browse an expanded curated speech model catalog, including Whisper Tiny and Small."
+      ]
+    },
+    {
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "apkUrl": "https://ota.adhilroshan.in/bop-0.1.0.apk",
+      "sha256": "5bf9e58f5ed5ed27a71bc9e4639be2d0edb02c82212e9453896fa09b82f2e77e",
+      "sizeBytes": 124653276,
+      "minSdk": 26,
+      "publishedAt": "2026-11-03",
+      "mandatory": false,
+      "changelog": []
+    }
+  ]
+}

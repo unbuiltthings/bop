@@ -1,0 +1,3 @@
+# Curated Hugging Face registry with model experiments
+
+Bop uses Hugging Face as a source for pinned, curated model entries and provides a separate search path for user experiments. Language-model results are limited to Qwen 2 and Gemma 3 GGUFs with supported prompt adapters. Speech results are limited to Sherpa-ONNX Whisper exports with a compatible encoder, decoder, and token file set. Other architectures remain unavailable until Bop adds and validates their runtime adapters. Experiments remain explicitly unvalidated, while runnable entries require an integrated inference path. A model is marked validated only after license, quality, memory, and device-performance review.

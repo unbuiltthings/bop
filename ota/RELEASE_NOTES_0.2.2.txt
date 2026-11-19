@@ -1,0 +1,1 @@
+- Fix speech model selection reverting to the first installed model after switching or replacing the active model.

@@ -1,0 +1,48 @@
+# Gradle & Android
+.gradle/
+build/
+app/build/
+*.iml
+.idea/
+local.properties
+.kotlin/
+.cxx/
+.externalNativeBuild/
+
+# Local logs, crash dumps, and profiler output
+*.log
+*.hprof
+*.jfr
+
+# Large generated packages and extraction output
+*.apk
+*.apkm
+*.zip
+*.tar.gz
+/aar_extracted/
+/decompiled_sources/
+
+# Python & Node
+node_modules/
+.wrangler/
+venv/
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local agent tooling
+/.agents/
+/.gemini/
+
+# Private Android release signing material
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+key.properties
+keystore.properties
+.env*
