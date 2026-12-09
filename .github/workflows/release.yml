@@ -1,0 +1,176 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version without the v prefix (for example 0.3.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: version
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            TAG="$GITHUB_REF_NAME"
+            VERSION_NAME="${TAG#v}"
+          else
+            VERSION_NAME="$INPUT_VERSION"
+            VERSION_NAME="${VERSION_NAME#v}"
+            TAG="v$VERSION_NAME"
+          fi
+          if ! [[ "$VERSION_NAME" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::Version '$VERSION_NAME' must be stable semver, for example 0.3.0"
+            exit 1
+          fi
+          MAJOR=$((10#${BASH_REMATCH[1]}))
+          MINOR=$((10#${BASH_REMATCH[2]}))
+          PATCH=$((10#${BASH_REMATCH[3]}))
+          VERSION_CODE=$((MAJOR * 1000000 + MINOR * 1000 + PATCH))
+          {
+            echo "name=$VERSION_NAME"
+            echo "code=$VERSION_CODE"
+            echo "tag=$TAG"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest --console=plain
+
+      - name: Decode release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.BOP_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Add the BOP_KEYSTORE_BASE64 repository secret before releasing. See docs/releasing.md."
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/bop-release.jks"
+
+      - name: Build signed release APK
+        working-directory: android
+        env:
+          BOP_KEYSTORE_PATH: ${{ runner.temp }}/bop-release.jks
+          BOP_KEYSTORE_PASSWORD: ${{ secrets.BOP_KEYSTORE_PASSWORD }}
+          BOP_KEY_ALIAS: ${{ secrets.BOP_KEY_ALIAS }}
+          BOP_KEY_PASSWORD: ${{ secrets.BOP_KEY_PASSWORD }}
+          BOP_UPDATE_MANIFEST_URL: ${{ vars.BOP_UPDATE_MANIFEST_URL }}
+        run: |
+          set -euo pipefail
+          ARGS=(
+            :app:assembleRelease
+            --console=plain
+            "-Pbop.versionCode=${{ steps.version.outputs.code }}"
+            "-Pbop.versionName=${{ steps.version.outputs.name }}"
+          )
+          if [ -n "${BOP_UPDATE_MANIFEST_URL:-}" ]; then
+            ARGS+=("-Pbop.updateManifestUrl=$BOP_UPDATE_MANIFEST_URL")
+          fi
+          ./gradlew "${ARGS[@]}"
+
+      - name: Verify APK signature
+        run: |
+          set -euo pipefail
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs \
+            android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Collect release files
+        id: files
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.version.outputs.name }}"
+          mkdir -p dist
+          APK="dist/bop-$VERSION.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$APK"
+          (cd dist && sha256sum "bop-$VERSION.apk" > "bop-$VERSION.apk.sha256")
+          echo "apk=$APK" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare release notes
+        id: notes
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.version.outputs.name }}"
+          NOTES="ota/RELEASE_NOTES_$VERSION.txt"
+          if [ ! -f "$NOTES" ]; then
+            NOTES="$RUNNER_TEMP/release-notes.txt"
+            PREV_TAG=$(git describe --tags --abbrev=0 "${GITHUB_SHA}^" 2>/dev/null || true)
+            if [ -n "$PREV_TAG" ]; then
+              git log --no-merges --pretty='- %s' "$PREV_TAG..$GITHUB_SHA" > "$NOTES"
+            else
+              git log --no-merges --pretty='- %s' "$GITHUB_SHA" > "$NOTES"
+            fi
+          fi
+          echo "file=$NOTES" >> "$GITHUB_OUTPUT"
+
+      - name: Generate OTA manifest entry
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.version.outputs.name }}"
+          TAG="${{ steps.version.outputs.tag }}"
+          python3 ota/generate_manifest.py \
+            --apk "dist/bop-$VERSION.apk" \
+            --version-code "${{ steps.version.outputs.code }}" \
+            --version-name "$VERSION" \
+            --apk-url "https://github.com/${{ github.repository }}/releases/download/$TAG/bop-$VERSION.apk" \
+            --notes-file "${{ steps.notes.outputs.file }}" \
+            --output "dist/bop-$VERSION-ota-manifest.json"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.version.outputs.name }}"
+          TAG="${{ steps.version.outputs.tag }}"
+          TARGET_ARGS=()
+          if ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            TARGET_ARGS=(--target "$GITHUB_SHA")
+          fi
+          gh release create "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Bop $VERSION" \
+            --notes-file "${{ steps.notes.outputs.file }}" \
+            "${TARGET_ARGS[@]}" \
+            "dist/bop-$VERSION.apk" \
+            "dist/bop-$VERSION.apk.sha256" \
+            "dist/bop-$VERSION-ota-manifest.json"

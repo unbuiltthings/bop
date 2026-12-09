@@ -2,6 +2,10 @@
 
 Bop is an Android voice keyboard. Speak into any text field and Bop transcribes on the device using a speech model you choose.
 
+## Download
+
+Grab the latest signed APK from [GitHub Releases](https://github.com/unbuiltthings/bop/releases/latest) and open it on your Android device to install.
+
 ## Features
 
 - Android input method with dictation and text insertion
@@ -20,6 +24,10 @@ cd android
 ```
 
 The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+## Releases
+
+Pushing a `v*` tag builds, tests, signs, and publishes an APK through GitHub Actions. See [Releasing Bop](docs/releasing.md) for the pipeline and the required signing secrets.
 
 ## Set up Bop
 
