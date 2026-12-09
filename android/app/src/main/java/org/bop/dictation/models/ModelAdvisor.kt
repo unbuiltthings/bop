@@ -69,23 +69,11 @@ class ModelAdvisor {
                         score = 95,
                         reason = "Best match for entry devices: tiny ${model.ramUsageMb}MB footprint and instant inference."
                     )
-                    ModelCatalog.SENSE_VOICE_SMALL.id -> ModelRecommendation(
-                        model = model,
-                        level = RecommendationLevel.SUPPORTED,
-                        score = 80,
-                        reason = "Supported multilingual option. Requires ~${model.ramUsageMb}MB RAM."
-                    )
                     ModelCatalog.WHISPER_TINY.id -> ModelRecommendation(
                         model = model,
                         level = RecommendationLevel.SUPPORTED,
                         score = 72,
                         reason = "Smaller multilingual Whisper option; device latency has not been benchmarked."
-                    )
-                    ModelCatalog.LAYA_INT4.id -> ModelRecommendation(
-                        model = model,
-                        level = RecommendationLevel.NOT_RECOMMENDED,
-                        score = 20,
-                        reason = "This experimental 452MB decision model requires at least 6GB RAM and has not been benchmarked on low-memory phones."
                     )
                     ModelCatalog.CDM_QWEN05B_Q4.id -> ModelRecommendation(
                         model = model,
@@ -109,29 +97,17 @@ class ModelAdvisor {
             }
             DeviceTier.MID_RANGE -> {
                 when (model.id) {
-                    ModelCatalog.SENSE_VOICE_SMALL.id -> ModelRecommendation(
-                        model = model,
-                        level = RecommendationLevel.RECOMMENDED,
-                        score = 98,
-                        reason = "Top recommendation: blazing fast (~40ms), high accuracy, supports 5 languages seamlessly."
-                    )
                     ModelCatalog.MOONSHINE_BASE.id -> ModelRecommendation(
                         model = model,
                         level = RecommendationLevel.RECOMMENDED,
                         score = 92,
                         reason = "Excellent high-accuracy English dictation within comfortable RAM limits."
                     )
-                    ModelCatalog.LAYA_INT4.id -> ModelRecommendation(
-                        model = model,
-                        level = RecommendationLevel.SUPPORTED,
-                        score = 65,
-                        reason = "Experimental English decision model. Device latency and voice-command accuracy are not yet measured."
-                    )
                     ModelCatalog.WHISPER_BASE.id -> ModelRecommendation(
                         model = model,
                         level = RecommendationLevel.SUPPORTED,
                         score = 75,
-                        reason = "Good multilingual Whisper coverage. Slower than SenseVoice on mid-tier SoCs."
+                        reason = "Good multilingual Whisper coverage; latency has not been benchmarked against other models."
                     )
                     ModelCatalog.WHISPER_TINY.id -> ModelRecommendation(
                         model = model,
@@ -155,7 +131,7 @@ class ModelAdvisor {
                         model = model,
                         level = RecommendationLevel.SUPPORTED,
                         score = 72,
-                        reason = "On-device command model. Uses more memory than Laya's decision model; latency and classification quality still need device validation."
+                        reason = "On-device command model. It uses more memory than the deterministic fallback; latency and classification quality still need device validation."
                     )
                     ModelCatalog.CLEANUP_GEMMA270M_Q4.id -> ModelRecommendation(
                         model = model,
@@ -173,12 +149,6 @@ class ModelAdvisor {
             }
             DeviceTier.FLAGSHIP -> {
                 when (model.id) {
-                    ModelCatalog.SENSE_VOICE_SMALL.id -> ModelRecommendation(
-                        model = model,
-                        level = RecommendationLevel.RECOMMENDED,
-                        score = 96,
-                        reason = "Ultra-low latency dictation with zero thermal buildup."
-                    )
                     ModelCatalog.WHISPER_TURBO.id -> ModelRecommendation(
                         model = model,
                         level = RecommendationLevel.RECOMMENDED,
@@ -196,12 +166,6 @@ class ModelAdvisor {
                         level = RecommendationLevel.SUPPORTED,
                         score = 86,
                         reason = "Higher-capacity English-only Whisper option; benchmark speed and quality on the target phone before choosing it as default."
-                    )
-                    ModelCatalog.LAYA_INT4.id -> ModelRecommendation(
-                        model = model,
-                        level = RecommendationLevel.SUPPORTED,
-                        score = 70,
-                        reason = "Experimental English decision model. Device latency and voice-command accuracy are not yet measured."
                     )
                     ModelCatalog.MOONSHINE_BASE.id -> ModelRecommendation(
                         model = model,
@@ -232,7 +196,7 @@ class ModelAdvisor {
         }
     }
 
-    fun isDecisionModelSupported(profile: DeviceProfile, model: ModelMetadata = ModelCatalog.LAYA_INT4): Boolean =
+    fun isDecisionModelSupported(profile: DeviceProfile, model: ModelMetadata = ModelCatalog.CDM_QWEN05B_Q4): Boolean =
         evaluate(profile, model).level != RecommendationLevel.NOT_RECOMMENDED
 
     fun recommendAll(profile: DeviceProfile): List<ModelRecommendation> {

@@ -64,11 +64,6 @@ class SpeechEngine(private val assetManager: AssetManager? = null) {
             modelConfig.debug = false
 
             when (model.architecture) {
-                ModelArchitecture.SENSE_VOICE -> {
-                    modelConfig.senseVoice.model = requireFile("model.int8.onnx")
-                    modelConfig.senseVoice.language = "auto"
-                    modelConfig.senseVoice.useInverseTextNormalization = true
-                }
                 ModelArchitecture.MOONSHINE -> {
                     modelConfig.moonshine.preprocessor = requireFile("preprocess.onnx")
                     modelConfig.moonshine.encoder = requireFile("encode.int8.onnx")
@@ -89,14 +84,6 @@ class SpeechEngine(private val assetManager: AssetManager? = null) {
                 }
                 ModelArchitecture.ZIPFORMER -> {
                     throw IllegalStateException("ZIPFORMER models are not supported by the current speech engine.")
-                }
-                ModelArchitecture.INDIC_CONFORMER -> {
-                    modelConfig.nemo = com.k2fsa.sherpa.onnx.OfflineNemoEncDecCtcModelConfig(
-                        model = requireFile("model.int8.onnx")
-                    )
-                }
-                ModelArchitecture.LAYA_DECISION -> {
-                    throw IllegalArgumentException("LAYA_DECISION is not a speech model; use DecisionEngine instead.")
                 }
                 ModelArchitecture.CDM_CLASSIFIER -> {
                     throw IllegalArgumentException("CDM_CLASSIFIER is not a speech model; use DecisionEngine instead.")

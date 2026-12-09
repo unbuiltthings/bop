@@ -1,5 +1,6 @@
 package org.bop.dictation.update
 
+import android.app.Application
 import com.google.common.truth.Truth.assertThat
 import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.runBlocking
@@ -13,7 +14,7 @@ import java.io.File
 import java.net.InetSocketAddress
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [34], application = Application::class)
 class UpdateApiTest {
 
     private lateinit var server: HttpServer

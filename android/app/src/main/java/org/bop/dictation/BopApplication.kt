@@ -99,10 +99,13 @@ class BopApplication : Application() {
         smartReplyPreferences = SmartReplyPreferences(this)
         smartVoiceCommandPreferences = SmartVoiceCommandPreferences(this)
         val decisionPreferences = getSharedPreferences("decision_model_preferences", MODE_PRIVATE)
-        val initialDecisionId = decisionPreferences.getString("active_model_id", null) ?: ModelCatalog.LAYA_INT4.id
-        val initialDecisionModel = ModelCatalog.findById(initialDecisionId)
-            ?: experimentalModelStore.findById(initialDecisionId)
-            ?: ModelCatalog.LAYA_INT4
+        val savedDecisionId = decisionPreferences.getString("active_model_id", null)
+        val initialDecisionModel = savedDecisionId?.let { id ->
+            ModelCatalog.findById(id) ?: experimentalModelStore.findById(id)
+        } ?: ModelCatalog.CDM_QWEN05B_Q4
+        if (savedDecisionId != initialDecisionModel.id) {
+            decisionPreferences.edit().putString("active_model_id", initialDecisionModel.id).apply()
+        }
         decisionEngine = LocalDecisionEngine(
             modelDirProvider = { storageManager.getModelDir(initialDecisionModel.id) },
             ggufRuntime = ggufRuntime
@@ -112,9 +115,6 @@ class BopApplication : Application() {
             val modelDir = storageManager.getModelDir(initialDecisionModel.id)
             if (storageManager.isModelInstalled(initialDecisionModel)) {
                 decisionEngine.loadModel(initialDecisionModel, modelDir)
-            } else {
-                val legacyDir = storageManager.getModelDir(ModelCatalog.LAYA_INT4.id)
-                if (storageManager.isModelInstalled(ModelCatalog.LAYA_INT4)) decisionEngine.loadModel(ModelCatalog.LAYA_INT4, legacyDir)
             }
             val cleanupId = getSharedPreferences("cleanup_model_preferences", MODE_PRIVATE)
                 .getString("active_model_id", null)

@@ -1,12 +1,9 @@
 package org.bop.dictation.models
 
 enum class ModelArchitecture {
-    SENSE_VOICE,
     MOONSHINE,
     WHISPER,
     ZIPFORMER,
-    INDIC_CONFORMER,
-    LAYA_DECISION,
     /**
      * Lightweight ONNX INT8 classifier (DistilBERT/MobileBERT family).
      * Fixed output vocabulary — no generative decoding. ~30–70 MB RAM.

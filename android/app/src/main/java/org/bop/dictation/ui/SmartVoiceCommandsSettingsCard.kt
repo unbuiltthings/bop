@@ -13,10 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -34,22 +30,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.bop.dictation.BopApplication
-import org.bop.dictation.models.ModelCatalog
-import org.bop.dictation.ui.design.GlassButton
-import org.bop.dictation.ui.design.GlassButtonVariant
 import org.bop.dictation.ui.design.LiquidGlassColors
 import org.bop.dictation.ui.design.LiquidGlassTypography
 
 @Composable
-fun SmartVoiceCommandsSettingsCard(
-    modifier: Modifier = Modifier,
-    onManageModels: (() -> Unit)? = null
-) {
+fun SmartVoiceCommandsSettingsCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val app = context.applicationContext as BopApplication
     var enabled by remember { mutableStateOf(app.smartVoiceCommandPreferences.enabled) }
     val isModelLoaded = app.decisionEngine.isModelLoaded
-    val isModelInstalled = app.storageManager.isModelInstalled(ModelCatalog.LAYA_INT4)
 
     org.bop.dictation.ui.design.GlassCard(
         modifier = modifier.fillMaxWidth(),
@@ -109,33 +98,20 @@ fun SmartVoiceCommandsSettingsCard(
                                 modifier = Modifier.weight(1f)
                             )
                             Text(
-                                if (isModelLoaded) "Laya Q4 • experimental" else "80ms budget",
+                                if (isModelLoaded) "Qwen2.5 CDM" else "80ms budget",
                                 style = LiquidGlassTypography.LabelSmall.copy(color = LiquidGlassColors.OnGlassTertiary)
                             )
                         }
 
                         Text(
                             if (isModelLoaded) {
-                                "On-device Laya Q4 decision model loaded. It has not been calibrated for Bop voice commands, so it will ask for confirmation before actions."
+                                "On-device Qwen2.5 decision model loaded. Its output is not calibrated, so it asks for confirmation before actions."
                             } else {
-                                "Using the calibrated heuristic fallback. The experimental English Laya Q4 model is available in the Models tab as a 452 MB download."
+                                "Using the deterministic on-device command fallback."
                             },
                             style = LiquidGlassTypography.BodySmall.copy(color = LiquidGlassColors.OnGlassSecondary)
                         )
 
-                        if (!isModelInstalled && onManageModels != null) {
-                            GlassButton(
-                                onClick = onManageModels,
-                                variant = GlassButtonVariant.Secondary,
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Icon(Icons.Filled.Download, contentDescription = null, tint = LiquidGlassColors.AccentPrimary)
-                                Spacer(Modifier.width(8.dp))
-                                Text("Download Laya Q4 (452 MB)", style = LiquidGlassTypography.LabelMedium)
-                                Spacer(Modifier.weight(1f))
-                                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = LiquidGlassColors.OnGlassTertiary)
-                            }
-                        }
                     }
                 }
 

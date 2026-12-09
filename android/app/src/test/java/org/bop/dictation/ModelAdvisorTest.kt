@@ -68,22 +68,35 @@ class ModelAdvisorTest {
     }
 
     @Test
-    fun testMidRangeDeviceRecommendsSenseVoice() {
+    fun testMidRangeDeviceRecommendsMoonshineBase() {
         val recommendations = advisor.recommendAll(midRangeProfile)
         val top = recommendations.first()
 
-        assertThat(top.model.id).isEqualTo(ModelCatalog.SENSE_VOICE_SMALL.id)
+        assertThat(top.model.id).isEqualTo(ModelCatalog.MOONSHINE_BASE.id)
         assertThat(top.level).isEqualTo(RecommendationLevel.RECOMMENDED)
     }
 
     @Test
-    fun testFlagshipDeviceRecommendsWhisperTurboAndSenseVoice() {
+    fun testFlagshipDeviceRecommendsWhisperTurboWithoutUnverifiedModels() {
         val recommendations = advisor.recommendAll(flagshipProfile)
         val recommendedModels = recommendations.filter { it.level == RecommendationLevel.RECOMMENDED }
             .map { it.model.id }
 
-        assertThat(recommendedModels).contains(ModelCatalog.SENSE_VOICE_SMALL.id)
         assertThat(recommendedModels).contains(ModelCatalog.WHISPER_TURBO.id)
+        assertThat(recommendations.map { it.model.id }).doesNotContain("sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17")
+    }
+
+    @Test
+    fun testRemovedModelsAreNotCataloguedOrSupported() {
+        val removedIds = listOf(
+            "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+            "convai-laya-typed-decisions-int4",
+            "sherpa-onnx-indicconformer-ml-int8"
+        )
+        removedIds.forEach { assertThat(ModelCatalog.findById(it)).isNull() }
+        assertThat(ModelCatalog.ALL_DOWNLOADABLE_MODELS.map { it.id }).containsNoneOf(
+            removedIds[0], removedIds[1], removedIds[2]
+        )
     }
 
     // ── Qwen 0.5B CDM (CDM_QWEN05B_Q4) ──────────────────────────────────────
@@ -108,7 +121,7 @@ class ModelAdvisorTest {
     }
 
     @Test
-    fun testQwen05bCdmIsRankedAheadOfLayaOnMidRange() {
+    fun testQwen05bCdmIsAvailableOnMidRange() {
         val decisions = advisor.recommendDecisionModels(midRangeProfile)
         assertThat(decisions.first().model.id).isEqualTo(ModelCatalog.CDM_QWEN05B_Q4.id)
     }

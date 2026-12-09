@@ -49,7 +49,7 @@ fun SmartReplySettingsCard(modifier: Modifier = Modifier) {
         AlertDialog(
             onDismissRequest = { showDisclosure = false },
             title = { Text("Enable suggested replies?") },
-            text = { Text("While the Bop keyboard is open, its optional Accessibility service reads text visible in the current app to find recent messages. Reply suggestions are generated on this device. Some apps hide their text, so suggestions may be unavailable. Bop never sends this text anywhere. Suggestions only fill your message; they never send it.") },
+            text = { Text("While the Bop keyboard is open, its optional Accessibility service reads text visible in the current app to find recent messages. Message text and reply suggestions stay on this device. Google ML Kit may contact Google to check for model updates and send performance and utilization metrics. Some apps hide their text, so suggestions may be unavailable. Suggestions only fill your message; they never send it.") },
             confirmButton = {
                 TextButton(onClick = {
                     app.smartReplyPreferences.consented = true

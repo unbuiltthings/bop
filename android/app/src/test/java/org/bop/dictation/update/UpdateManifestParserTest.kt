@@ -1,5 +1,6 @@
 package org.bop.dictation.update
 
+import android.app.Application
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -7,7 +8,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [34], application = Application::class)
 class UpdateManifestParserTest {
 
     private val sha = "a".repeat(64)

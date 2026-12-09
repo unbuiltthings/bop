@@ -549,7 +549,7 @@ fun DashboardScreen(
                             }
                             item {
                                 GroupedSettingsPanel("Smart features") {
-                                    SmartVoiceCommandsSettingsCard(onManageModels = { selectedPage = 1 })
+                                    SmartVoiceCommandsSettingsCard()
                                     GroupedSettingsDivider()
                                     SmartReplySettingsCard()
                                 }

@@ -2,32 +2,6 @@ package org.bop.dictation.models
 
 object ModelCatalog {
 
-    val SENSE_VOICE_SMALL = ModelMetadata(
-        id = "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
-        name = "SenseVoice Small (Int8)",
-        architecture = ModelArchitecture.SENSE_VOICE,
-        version = "2024-07-17",
-        languages = listOf("English", "Chinese", "Japanese", "Korean", "Cantonese"),
-        minRamMb = 1500,
-        recommendedRamMb = 3000,
-        downloadSizeMb = 125,
-        ramUsageMb = 140,
-        relativeSpeed = "Ultra Fast (~40ms)",
-        description = "Supported Sherpa-ONNX speech model. The Bop registry is selective; browse Hugging Face for more compatible experimental speech models.",
-        files = listOf(
-            ModelFileInfo(
-                filename = "model.int8.onnx",
-                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/model.int8.onnx",
-                sizeBytes = 125_000_000L
-            ),
-            ModelFileInfo(
-                filename = "tokens.txt",
-                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/tokens.txt",
-                sizeBytes = 350_000L
-            )
-        )
-    )
-
     val MOONSHINE_TINY = ModelMetadata(
         id = "sherpa-onnx-moonshine-tiny-en-int8",
         name = "Moonshine Tiny (Int8)",
@@ -115,20 +89,26 @@ object ModelCatalog {
         files = listOf(
             ModelFileInfo(
                 filename = "base-encoder.int8.onnx",
-                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/main/base-encoder.int8.onnx",
-                sizeBytes = 45_000_000L
+                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/base-encoder.int8.onnx",
+                sizeBytes = 45_000_000L,
+                sha256 = "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11"
             ),
             ModelFileInfo(
                 filename = "base-decoder.int8.onnx",
-                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/main/base-decoder.int8.onnx",
-                sizeBytes = 95_000_000L
+                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/base-decoder.int8.onnx",
+                sizeBytes = 95_000_000L,
+                sha256 = "9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d"
             ),
             ModelFileInfo(
                 filename = "base-tokens.txt",
-                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/main/base-tokens.txt",
-                sizeBytes = 850_000L
+                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/base-tokens.txt",
+                sizeBytes = 850_000L,
+                sha256 = "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
             )
-        )
+        ),
+        huggingFaceRepo = "csukuangfj/sherpa-onnx-whisper-base",
+        revision = "bb53ee204431c90d314c1cc08d28d23e5b7927cc",
+        license = "MIT (OpenAI Whisper weights; Sherpa-ONNX export repository has no declared license)"
     )
 
     val WHISPER_TINY = ModelMetadata(
@@ -147,7 +127,10 @@ object ModelCatalog {
             ModelFileInfo("tiny-encoder.int8.onnx", "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/65176e2deb88badc814a94058666cadccc29b61c/tiny-encoder.int8.onnx", 12_937_772L, "d24fb083ae3b1041fc24e97971d60e280c9342201fbb67b0ab428a8b4a51a434"),
             ModelFileInfo("tiny-decoder.int8.onnx", "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/65176e2deb88badc814a94058666cadccc29b61c/tiny-decoder.int8.onnx", 89_855_401L, "d2fece8dd42771f1df975c6c0445770d0c292bf7547c2cae04a6c0cc57540925"),
             ModelFileInfo("tiny-tokens.txt", "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/65176e2deb88badc814a94058666cadccc29b61c/tiny-tokens.txt", 816_730L)
-        )
+        ),
+        huggingFaceRepo = "csukuangfj/sherpa-onnx-whisper-tiny",
+        revision = "65176e2deb88badc814a94058666cadccc29b61c",
+        license = "MIT (OpenAI Whisper weights; Sherpa-ONNX export repository has no declared license)"
     )
 
     val WHISPER_SMALL_EN = ModelMetadata(
@@ -166,7 +149,10 @@ object ModelCatalog {
             ModelFileInfo("small.en-encoder.int8.onnx", "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small.en/resolve/d9533f69affd85061aee349af7fea5cb2996dbbe/small.en-encoder.int8.onnx", 112_442_483L, "8bdac288f369aa94ee2194059238c465ed82ea9d47ee8fa4a8c0a891873e462f"),
             ModelFileInfo("small.en-decoder.int8.onnx", "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small.en/resolve/d9533f69affd85061aee349af7fea5cb2996dbbe/small.en-decoder.int8.onnx", 262_223_042L, "710ccf890e10f3faa15f51ec346081a2723c9f3adb6e4da81c6573a5a6f877fb"),
             ModelFileInfo("small.en-tokens.txt", "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small.en/resolve/d9533f69affd85061aee349af7fea5cb2996dbbe/small.en-tokens.txt", 835_554L)
-        )
+        ),
+        huggingFaceRepo = "csukuangfj/sherpa-onnx-whisper-small.en",
+        revision = "d9533f69affd85061aee349af7fea5cb2996dbbe",
+        license = "MIT (OpenAI Whisper weights; Sherpa-ONNX export repository has no declared license)"
     )
 
     val WHISPER_TURBO = ModelMetadata(
@@ -184,83 +170,26 @@ object ModelCatalog {
         files = listOf(
             ModelFileInfo(
                 filename = "turbo-encoder.int8.onnx",
-                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-turbo/resolve/main/turbo-encoder.int8.onnx",
-                sizeBytes = 430_000_000L
+                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-turbo/resolve/2ca6ff69fc878651b770880507669577ac41c2ff/turbo-encoder.int8.onnx",
+                sizeBytes = 430_000_000L,
+                sha256 = "b02dcdf54f348741e93fe732b67d933c8dcb6735655f710640143081db38878b"
             ),
             ModelFileInfo(
                 filename = "turbo-decoder.int8.onnx",
-                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-turbo/resolve/main/turbo-decoder.int8.onnx",
-                sizeBytes = 390_000_000L
+                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-turbo/resolve/2ca6ff69fc878651b770880507669577ac41c2ff/turbo-decoder.int8.onnx",
+                sizeBytes = 390_000_000L,
+                sha256 = "20accd02388482eb3a46bd615631adfdc85e1eb2c7db9ea3f02a40ffe6b81547"
             ),
             ModelFileInfo(
                 filename = "turbo-tokens.txt",
-                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-turbo/resolve/main/turbo-tokens.txt",
-                sizeBytes = 1_000_000L
+                downloadUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-turbo/resolve/2ca6ff69fc878651b770880507669577ac41c2ff/turbo-tokens.txt",
+                sizeBytes = 1_000_000L,
+                sha256 = "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
             )
-        )
-    )
-
-    val INDIC_CONFORMER_MALAYALAM = ModelMetadata(
-        id = "sherpa-onnx-indicconformer-ml-int8",
-        name = "IndicConformer Malayalam (Int8)",
-        architecture = ModelArchitecture.INDIC_CONFORMER,
-        version = "2025-11",
-        languages = listOf("Malayalam"),
-        minRamMb = 2500,
-        recommendedRamMb = 4000,
-        downloadSizeMb = 190,
-        ramUsageMb = 200,
-        relativeSpeed = "Fast (~90ms)",
-        description = "Experimental Sherpa-ONNX speech model. The Bop registry is selective; browse Hugging Face for more compatible experimental speech models.",
-        availability = ModelAvailability.EXPERIMENTAL,
-        files = listOf(
-            ModelFileInfo(
-                filename = "model.int8.onnx",
-                downloadUrl = "https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/main/ml/model.int8.onnx",
-                sizeBytes = 190_000_000L
-            ),
-            ModelFileInfo(
-                filename = "tokens.txt",
-                downloadUrl = "https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/main/tokens.txt",
-                sizeBytes = 84_000L
-            )
-        )
-    )
-
-    val LAYA_INT4 = ModelMetadata(
-        id = "convai-laya-typed-decisions-int4",
-        name = "Laya Typed Decisions (Q4)",
-        architecture = ModelArchitecture.LAYA_DECISION,
-        version = "q4-2026-09",
-        languages = listOf("English"),
-        minRamMb = 6000,
-        recommendedRamMb = 8000,
-        downloadSizeMb = 452,
-        ramUsageMb = 1000,
-        relativeSpeed = "Experimental (on-device)",
-        description = "Experimental English typed-decision model. Downloads a 428 MB 4-bit ONNX model; speed and memory use vary by device.",
-        purpose = ModelPurpose.VOICE_COMMANDS,
-        availability = ModelAvailability.EXPERIMENTAL,
-        files = listOf(
-            ModelFileInfo(
-                filename = "model_q4.onnx",
-                downloadUrl = "https://huggingface.co/m1rhan/laya-typed-decisions-ONNX/resolve/7388ca40228f08fd72fb3d2fdbd29153e9bc63d4/onnx/model_q4.onnx",
-                sizeBytes = 448_638_677L,
-                sha256 = "32c8b8c8d07130f3121a54eb3f7edc852431f3281f08707221fb2ec8cab60093"
-            ),
-            ModelFileInfo(
-                filename = "tokenizer.json",
-                downloadUrl = "https://huggingface.co/m1rhan/laya-typed-decisions-ONNX/resolve/7388ca40228f08fd72fb3d2fdbd29153e9bc63d4/tokenizer.json",
-                sizeBytes = 3_583_228L,
-                sha256 = "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30"
-            ),
-            ModelFileInfo(
-                filename = "rl_agent_config.json",
-                downloadUrl = "https://huggingface.co/convaiinnovations/laya/resolve/aa8c91ca088ec597df95a0d1c76b3063cb2ae5e8/typed-decisions/rl_agent_config.json",
-                sizeBytes = 847L,
-                sha256 = "ebf0cd524d92342a6be5e48e9fca3d7c2babfb5a56ccd79d2171ef5d8c7f7be8"
-            )
-        )
+        ),
+        huggingFaceRepo = "csukuangfj/sherpa-onnx-whisper-turbo",
+        revision = "2ca6ff69fc878651b770880507669577ac41c2ff",
+        license = "MIT (OpenAI Whisper weights; Sherpa-ONNX export repository has no declared license)"
     )
 
     // ── GGUF command model (ADR 0011 / ADR 0013) ──────────────────────────────
@@ -335,18 +264,15 @@ object ModelCatalog {
     )
 
     val ALL_MODELS = listOf(
-        SENSE_VOICE_SMALL,
         MOONSHINE_TINY,
         MOONSHINE_BASE,
         WHISPER_BASE,
         WHISPER_TINY,
         WHISPER_SMALL_EN,
-        WHISPER_TURBO,
-        INDIC_CONFORMER_MALAYALAM
+        WHISPER_TURBO
     )
 
     val ALL_DECISION_MODELS = listOf(
-        LAYA_INT4,
         CDM_QWEN05B_Q4
     )
 
