@@ -1,0 +1,4 @@
+- First GitHub release of Bop.
+- Removed unverified SenseVoice, Laya, and IndicConformer models; a saved Laya selection now uses Qwen.
+- Pinned Whisper model downloads to reviewed revisions.
+- Clarified the Smart Reply privacy disclosure and updated third-party notices.
